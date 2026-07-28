@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raya Al Amri — Full Stack Developer &amp; Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #150C1D;
+    --bg-soft: #1D1226;
+    --surface: #241832;
+    --surface-2: #2C1E3D;
+    --gold: #C9A44C;
+    --gold-soft: #E4C878;
+    --sage: #8CA084;
+    --ivory: #F3ECE6;
+    --muted: #B3A3BC;
+    --hairline: rgba(243,236,230,0.09);
+    --shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(140,160,132,0.10), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 85% 20%, rgba(201,164,76,0.08), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 40px; position:relative; z-index:1;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'Space Grotesk', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:11px;
+    color:var(--gold-soft);
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(21,12,29,0.72);
+    border-bottom:1px solid var(--hairline);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:20px; padding-bottom:20px;
+  }
+  .brandmark{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-size:20px; letter-spacing:0.02em;
+  }
+  .brandmark .leaf{width:26px; height:26px;}
+  nav ul{list-style:none; display:flex; gap:36px;}
+  nav a{color:var(--ivory); text-decoration:none; font-size:14px; letter-spacing:0.02em; opacity:0.85; transition:opacity .2s;}
+  nav a:hover{opacity:1; color:var(--gold-soft);}
+
+  /* HERO */
+  header.hero{padding:110px 0 90px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .hero-copy .eyebrow{margin-bottom:18px; display:block;}
+  .hero-copy h1{
+    font-size:56px; line-height:1.08; margin-bottom:20px;
+  }
+  .hero-copy h1 em{
+    font-style:italic; color:var(--gold-soft); position:relative;
+  }
+  .hero-copy p.lede{
+    font-size:17px; line-height:1.7; color:var(--muted); max-width:480px; margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Grotesk', sans-serif; font-size:14px;
+    padding:14px 26px; border-radius:2px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--gold); color:#1A1108; font-weight:600;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(201,164,76,0.25);}
+  .btn-ghost{border-color:var(--hairline); color:var(--ivory);}
+  .btn-ghost:hover{border-color:var(--gold-soft); color:var(--gold-soft);}
+
+  .hero-visual{position:relative; height:420px; display:flex; align-items:center; justify-content:center;}
+  .vine-ring{position:absolute; inset:0;}
+  .vine-ring svg{width:100%; height:100%;}
+  .id-card{
+    position:relative; z-index:2;
+    background:linear-gradient(160deg, var(--surface), var(--surface-2));
+    border:1px solid var(--hairline);
+    border-radius:4px;
+    padding:34px 30px;
+    width:290px;
+    box-shadow:var(--shadow);
+  }
+  .id-card .initials{
+    width:64px; height:64px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold), var(--sage));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:24px; color:#1A1108; font-weight:600;
+    margin-bottom:20px;
+  }
+  .id-card h3{font-size:20px; margin-bottom:4px;}
+  .id-card .role{color:var(--gold-soft); font-size:13px; margin-bottom:18px;}
+  .id-card .stat-row{display:flex; justify-content:space-between; border-top:1px solid var(--hairline); padding-top:16px; margin-top:6px;}
+  .id-card .stat{text-align:left;}
+  .id-card .stat b{font-family:'Space Grotesk', sans-serif; font-size:20px; display:block;}
+  .id-card .stat span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;}
+
+  /* SECTION shared */
+  section{padding:90px 0; position:relative;}
+  .section-head{margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px; display:block;}
+  .section-head h2{font-size:36px;}
+  .divider{
+    width:100%; height:1px; background:var(--hairline);
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;}
+  .about-grid p{color:var(--muted); font-size:16px; line-height:1.8; margin-bottom:18px;}
+  .about-grid p strong{color:var(--ivory); font-weight:500;}
+  .badge-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .badge{
+    font-family:'Space Grotesk', sans-serif; font-size:12px;
+    border:1px solid var(--hairline); padding:8px 14px; border-radius:999px; color:var(--muted);
+  }
+
+  /* EXPERIENCE */
+  .exp-list{display:flex; flex-direction:column;}
+  .exp-row{
+    display:grid; grid-template-columns:180px 1fr auto;
+    gap:24px; align-items:start;
+    padding:30px 0; border-top:1px solid var(--hairline);
+  }
+  .exp-list .exp-row:last-child{border-bottom:1px solid var(--hairline);}
+  .exp-row .period{font-family:'Space Grotesk', sans-serif; font-size:13px; color:var(--gold-soft); letter-spacing:0.04em;}
+  .exp-row h3{font-size:20px; margin-bottom:6px;}
+  .exp-row p{color:var(--muted); font-size:14.5px; line-height:1.65; max-width:560px;}
+  .exp-row .tag{
+    align-self:start; font-family:'Space Grotesk', sans-serif; font-size:11px;
+    color:var(--sage); border:1px solid rgba(140,160,132,0.35); padding:6px 12px; border-radius:999px; white-space:nowrap;
+  }
+
+  /* SKILLS ORBIT */
+  .skills-section{text-align:center;}
+  .skills-section h2{font-size:30px; max-width:640px; margin:0 auto 8px;}
+  .skills-section .sub{color:var(--muted); font-size:15px; margin-bottom:60px;}
+  .orbit-wrap{position:relative; width:100%; max-width:640px; height:420px; margin:0 auto;}
+  .orbit-core{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:96px; height:96px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 55%, #8a6d20 100%);
+    box-shadow:0 0 60px rgba(201,164,76,0.45), 0 0 120px rgba(201,164,76,0.2);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:26px; color:#1A1108; font-weight:600; z-index:3;
+  }
+  .ring{
+    position:absolute; top:50%; left:50%;
+    border:1px solid var(--hairline);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .ring.r1{width:260px; height:260px;}
+  .ring.r2{width:380px; height:380px;}
+  .ring.r3{width:500px; height:500px;}
+  .orbit-item{
+    position:absolute; top:50%; left:50%;
+    width:54px; height:54px; margin:-27px;
+    background:var(--surface); border:1px solid var(--hairline); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif; font-size:11px; font-weight:600; color:var(--ivory);
+    animation:spin 34s linear infinite;
+  }
+  .orbit-item span{display:inline-block; animation:counter-spin 34s linear infinite;}
+  .orbit-item.rev{animation-direction:reverse;}
+  .orbit-item.rev span{animation-direction:reverse;}
+  @keyframes spin{from{transform:rotate(0deg) translateX(var(--radius)) rotate(0deg);} to{transform:rotate(360deg) translateX(var(--radius)) rotate(-360deg);}}
+  @keyframes counter-spin{from{transform:rotate(0deg);} to{transform:rotate(-360deg);}}
+  @media (prefers-reduced-motion: reduce){
+    .orbit-item, .orbit-item span{animation:none !important;}
+  }
+
+  /* PROJECTS */
+  .project{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+    padding:56px 0; border-top:1px solid var(--hairline);
+  }
+  .project:nth-child(even) .project-media{order:2;}
+  .project:nth-child(even) .project-copy{order:1;}
+  .project-media{
+    background:var(--surface); border:1px solid var(--hairline); border-radius:6px;
+    height:260px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .project-media .glyph{font-family:'Fraunces', serif; font-size:64px; color:rgba(243,236,230,0.12);}
+  .project-copy .eyebrow{margin-bottom:10px; display:block;}
+  .project-copy h3{font-size:26px; margin-bottom:14px;}
+  .project-copy p{color:var(--muted); font-size:15px; line-height:1.75; margin-bottom:18px;}
+  .project-copy .stack{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;}
+  .project-copy a.link{color:var(--gold-soft); font-size:14px; text-decoration:none; font-family:'Space Grotesk',sans-serif; border-bottom:1px solid rgba(228,200,120,0.4); padding-bottom:2px;}
+
+  /* CONTACT */
+  footer{
+    padding:90px 0 50px;
+    border-top:1px solid var(--hairline);
+  }
+  .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:end;}
+  .contact-grid h2{font-size:40px; line-height:1.15; margin-bottom:20px;}
+  .contact-grid p{color:var(--muted); font-size:16px; line-height:1.75; max-width:460px; margin-bottom:26px;}
+  .contact-links{display:flex; flex-direction:column; gap:14px; align-items:flex-start;}
+  .contact-links a{color:var(--ivory); text-decoration:none; font-size:15px; display:flex; align-items:center; gap:10px;}
+  .contact-links a:hover{color:var(--gold-soft);}
+  .foot-bottom{
+    margin-top:70px; padding-top:24px; border-top:1px solid var(--hairline);
+    display:flex; justify-content:space-between; color:var(--muted); font-size:12.5px;
+    font-family:'Space Grotesk', sans-serif; letter-spacing:0.02em;
+  }
+
+  @media (max-width: 880px){
+    .wrap{padding:0 22px;}
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .hero-visual{height:320px; margin-top:20px;}
+    .project{grid-template-columns:1fr;}
+    .project:nth-child(even) .project-media, .project:nth-child(even) .project-copy{order:0;}
+    .exp-row{grid-template-columns:1fr; gap:8px;}
+    .hero-copy h1{font-size:40px;}
+    nav ul{gap:20px;}
+    .orbit-wrap{transform:scale(0.72); height:320px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brandmark">
+      <svg class="leaf" viewBox="0 0 26 26" fill="none"><path d="M13 2C6 6 4 12 6 18C10 20 16 19 20 14C23 9 21 4 13 2Z" stroke="#C9A44C" stroke-width="1.4"/><path d="M7 18C10 14 14 10 20 6" stroke="#8CA084" stroke-width="1.2"/></svg>
+      Raya
+    </div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Information Systems &middot; Full Stack &amp; Data</span>
+      <h1>I build systems that <em>hold their own weight</em> — and the data that proves it.</h1>
+      <p class="lede">I'm Raya Al Amri, a Full Stack Development Trainee at Code Academy and founder of RAYA, a plant-based cosmetics brand where I put analytics and clean engineering to work on a real business.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="vine-ring">
+        <svg viewBox="0 0 420 420"><circle cx="210" cy="210" r="180" stroke="rgba(243,236,230,0.08)" fill="none"/><circle cx="210" cy="210" r="140" stroke="rgba(201,164,76,0.15)" fill="none"/></svg>
+      </div>
+      <div class="id-card">
+        <div class="initials">RA</div>
+        <h3>Raya Al Amri</h3>
+        <div class="role">Full Stack Developer &amp; Data Analyst</div>
+        <div class="stat-row">
+          <div class="stat"><b>3.94</b><span>GPA / Dean's List</span></div>
+          <div class="stat"><b>RAYA</b><span>Founder</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2 style="font-size:32px; margin-top:14px;">Two disciplines, one habit of mind.</h2>
+    </div>
+    <div>
+      <p><strong>I graduated top of my class</strong> in Information Systems with a 3.94 GPA and a Dean's Honor List standing, and I've spent the time since bridging technology and business — building web applications on one side, and reading the data that tells me whether they're working on the other.</p>
+      <p>At <strong>Code Academy</strong>, I'm advancing hands-on experience as a Full Stack Development Trainee, building maintainable applications with modern standards across the .NET and JavaScript ecosystems. In parallel, I run <strong>RAYA</strong>, a plant-based cosmetics brand I founded — where digital strategy, UI/UX, and technical execution meet the reality of running a business.</p>
+      <div class="badge-row">
+        <span class="badge">ASP.NET Core</span>
+        <span class="badge">Laravel</span>
+        <span class="badge">Angular / React</span>
+        <span class="badge">SQL Server &amp; EF</span>
+        <span class="badge">Power BI</span>
+        <span class="badge">Figma</span>
+        <span class="badge">Docker &amp; Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Work &amp; Practice</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-row">
+        <div class="period">Current</div>
+        <div>
+          <h3>Full Stack Development Trainee — Code Academy</h3>
+          <p>Building robust, maintainable web applications using modern development standards — clean architecture, structured backends, and interfaces designed around the people who'll use them.</p>
+        </div>
+        <div class="tag">Backend &amp; Frontend</div>
+      </div>
+      <div class="exp-row">
+        <div class="period">Ongoing</div>
+        <div>
+          <h3>Founder — RAYA</h3>
+          <p>A plant-based cosmetics brand where I apply analytical thinking, digital strategy, and technical execution to real-world growth — from brand identity to the systems that run behind it.</p>
+        </div>
+        <div class="tag">Brand &amp; Strategy</div>
+      </div>
+      <div class="exp-row">
+        <div class="period">Graduation</div>
+        <div>
+          <h3>Darbna — Capstone Project</h3>
+          <p>An award-winning graduation project recognized with Best BTech Project and Best Poster honors, closing out a 3.94 GPA / Dean's Honor List academic record.</p>
+        </div>
+        <div class="tag">Best Project</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="skills-section">
+  <div class="wrap">
+    <h2>A stack built to move between <span style="color:var(--gold-soft);">code</span> and <span style="color:var(--sage);">insight</span></h2>
+    <p class="sub">The tools I reach for across full stack development, data, and design.</p>
+    <div class="orbit-wrap">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="orbit-core">RA</div>
+      <div class="orbit-item" style="--radius:130px; animation-delay:-2s;"><span>.NET</span></div>
+      <div class="orbit-item rev" style="--radius:130px; animation-delay:-9s;"><span>React</span></div>
+      <div class="orbit-item" style="--radius:130px; animation-delay:-16s;"><span>Angular</span></div>
+      <div class="orbit-item rev" style="--radius:190px; animation-delay:-4s;"><span>SQL</span></div>
+      <div class="orbit-item" style="--radius:190px; animation-delay:-11s;"><span>Power BI</span></div>
+      <div class="orbit-item rev" style="--radius:190px; animation-delay:-18s;"><span>Figma</span></div>
+      <div class="orbit-item" style="--radius:190px; animation-delay:-23s;"><span>Laravel</span></div>
+      <div class="orbit-item rev" style="--radius:250px; animation-delay:-6s;"><span>Docker</span></div>
+      <div class="orbit-item" style="--radius:250px; animation-delay:-14s;"><span>Git</span></div>
+      <div class="orbit-item rev" style="--radius:250px; animation-delay:-20s;"><span>Excel</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Featured Work</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="project">
+      <div class="project-media"><span class="glyph">Da</span></div>
+      <div class="project-copy">
+        <span class="eyebrow">Capstone &middot; Best BTech Project</span>
+        <h3>Darbna</h3>
+        <p>My graduation project, recognized with Best BTech Project and Best Poster honors — built end to end as a full stack, data-aware application that reflects the same standards I bring to client work today.</p>
+        <div class="stack">
+          <span class="badge">Full Stack</span>
+          <span class="badge">SQL Server</span>
+          <span class="badge">UX Research</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-media"><span class="glyph">RA</span></div>
+      <div class="project-copy">
+        <span class="eyebrow">Brand &amp; Platform</span>
+        <h3>RAYA — E-commerce &amp; Analytics</h3>
+        <p>The commerce and analytics platform behind my plant-based cosmetics brand: a storefront paired with the reporting layer I use to read sales, customer behavior, and growth as the business scales.</p>
+        <div class="stack">
+          <span class="badge">React</span>
+          <span class="badge">ASP.NET Core</span>
+          <span class="badge">Power BI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-media"><span class="glyph">CA</span></div>
+      <div class="project-copy">
+        <span class="eyebrow">Code Academy</span>
+        <h3>Applied Full Stack Training</h3>
+        <p>A running body of trainee work at Code Academy — clean-architecture backends, responsive Angular and React frontends, and the version-controlled, Docker-packaged habits that make code maintainable past day one.</p>
+        <div class="stack">
+          <span class="badge">Clean Architecture</span>
+          <span class="badge">Entity Framework</span>
+          <span class="badge">Docker</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h2>Building something that needs both an engineer and an analyst? Let's talk.</h2>
+      <p>I'm continuing to grow as a full stack developer and data analyst — always open to conversations about impactful, technically sound projects.</p>
+    </div>
+    <div class="contact-links">
+      <a href="#">Email</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+      <a href="#">RAYA — the brand</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>Raya Al Amri</span>
+      <span>Full Stack Development &middot; Data Analysis &middot; Design</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
